@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Super Kiro World</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #0a0a0f;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      font-family: 'Courier New', monospace;
+      overflow: hidden;
+    }
+
+    /* Wrapper scales the fixed-resolution game to fill the viewport */
+    #game-wrapper {
+      /* Scale to fit viewport while preserving 800:480 (5:3) aspect ratio */
+      width: min(100vw, calc(100vh * 800 / 510)); /* 510 = 480 canvas + ~30 HUD */
+      display: flex;
+      flex-direction: column;
+    }
+
+    #hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 8px 16px;
+      background: #1a1a2e;
+      border: 2px solid #790ECB;
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+      color: #fff;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    #hud span { color: #790ECB; font-weight: bold; }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 2px solid #790ECB;
+      border-radius: 0 0 8px 8px;
+      image-rendering: pixelated;
+    }
+
+    #message-overlay {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background: rgba(10, 10, 15, 0.88);
+      border: 2px solid #790ECB;
+      border-radius: 12px;
+      padding: 40px 60px;
+      color: #fff;
+      text-align: center;
+    }
+
+    #message-overlay h2 {
+      font-size: 28px;
+      color: #790ECB;
+      text-shadow: 0 0 12px #790ECB88;
+    }
+
+    #message-overlay p { color: #c0b0d8; font-size: 14px; }
+
+    #message-overlay button {
+      margin-top: 8px;
+      padding: 10px 32px;
+      background: #790ECB;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    #message-overlay button:hover { background: #9b30e8; transform: scale(1.04); }
+    #message-overlay button:active { transform: scale(0.97); }
+  </style>
+</head>
+<body>
+
+  <div id="game-wrapper">
+  <div id="hud">
+    <div>HIGH SCORE: <span id="high-score-display">0</span></div>
+    <div>SCORE: <span id="score-display">0</span></div>
+    <div>⭐ SUPER KIRO WORLD</div>
+    <div>LIVES: <span id="lives-display">3</span></div>
+    <div>SHOCK [C]: <span id="shock-display">READY</span></div>
+  </div>
+
+  <canvas id="gameCanvas" width="800" height="480"></canvas>
+  </div>
+
+  <div id="message-overlay">
+    <h2 id="msg-title">LEVEL COMPLETE!</h2>
+    <p id="msg-body">You collected all the stars!</p>
+    <button id="msg-btn">PLAY AGAIN</button>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
